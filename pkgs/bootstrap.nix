@@ -23,7 +23,19 @@ runCommand "bootstrap" { } ''
 
   ${bash}/bin/bash ${../modules/environment/etc/setup-etc.sh} $out/etc ${config.build.activationPackage}/etc
 
-  cp --dereference --recursive $out/etc/static $out/etc/.static.tmp
+  # Flatten /etc/static into real files, except links that leave the store:
+  # /etc/static/resolv.conf points at the file the launcher keeps from
+  # Android's network, which only exists on the device (login seeds it).
+  mkdir $out/etc/.static.tmp
+  shopt -s dotglob
+  for entry in $out/etc/static/*; do
+    if [ -L "$entry" ] && [[ "$(readlink "$entry")" != /nix/store/* ]]; then
+      cp --no-dereference "$entry" $out/etc/.static.tmp/
+    else
+      cp --dereference --recursive "$entry" $out/etc/.static.tmp/
+    fi
+  done
+  shopt -u dotglob
   rm $out/etc/static
   mv $out/etc/.static.tmp $out/etc/static
 
