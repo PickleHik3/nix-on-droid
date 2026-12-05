@@ -58,8 +58,8 @@ in
         Whether {file}`/etc/resolv.conf` follows the DNS servers and search domains of
         Android's active network (Wi-Fi, mobile data or VPN). The launcher rewrites the file
         when the network changes; `launcherctl dns sync` refreshes it by hand. When Android's
-        Private DNS is set to a provider hostname, the launcher keeps the previous servers
-        rather than send lookups unencrypted.
+        Private DNS is set to a provider hostname, the file holds 1.1.1.1 and 8.8.8.8 instead
+        of the network's own servers.
 
         Set to `false` to use {option}`networking.nameservers` instead.
       '';
