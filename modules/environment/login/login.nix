@@ -1,6 +1,6 @@
 # Copyright (c) 2019-2022, see AUTHORS. Licensed under MIT License, see LICENSE.
 
-{ config, writeScript, writeText }:
+{ config, lib, writeScript, writeText }:
 
 let
   inherit (config.build) installationDir extraProotOptions;
@@ -34,6 +34,15 @@ writeScript "login" ''
     fi
   fi
 
+  ${lib.optionalString config.networking.useAndroidDns ''
+  # /etc/resolv.conf points at the file the launcher keeps from Android's active network.
+  # Until it has written one, resolve through the fallback servers.
+  if [ ! -s ${installationDir}/etc/android-dns/resolv.conf ]; then
+    /system/bin/mkdir -p ${installationDir}/etc/android-dns
+    /system/bin/printf '%s' ${lib.escapeShellArg config.networking.resolvConfFallback} \
+      > ${installationDir}/etc/android-dns/resolv.conf
+  fi
+  ''}
   if [ ! -r /proc/stat ] && [ -e ${installationDir}${fakeProcStat} ]; then
     BIND_PROC_STAT="-b ${installationDir}${fakeProcStat}:/proc/stat"
   else

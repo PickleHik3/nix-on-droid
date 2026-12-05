@@ -13,6 +13,13 @@ let
   cfg = config.networking;
 
   localhostMultiple = any (elem "localhost") (attrValues (removeAttrs cfg.hosts [ "127.0.0.1" "::1" ]));
+
+  # The launcher keeps this file in step with the DNS servers of Android's active network
+  # (`launcherctl dns` shows it). It sits under the launcher's $PREFIX/etc, which proot shows
+  # as /etc, so it lives outside the store and survives every switch.
+  androidResolvConf = "/etc/android-dns/resolv.conf";
+
+  staticResolvConf = concatMapStrings (ns: "nameserver ${ns}\n") cfg.nameservers;
 in
 
 {
@@ -42,6 +49,37 @@ in
       description = ''
         Files that should be concatenated together to form {file}`/etc/hosts`.
       '';
+    };
+
+    useAndroidDns = lib.mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether {file}`/etc/resolv.conf` follows the DNS servers and search domains of
+        Android's active network (Wi-Fi, mobile data or VPN). The launcher rewrites the file
+        when the network changes; `launcherctl dns sync` refreshes it by hand. When Android's
+        Private DNS is set to a provider hostname, the launcher keeps the previous servers
+        rather than send lookups unencrypted.
+
+        Set to `false` to use {option}`networking.nameservers` instead.
+      '';
+    };
+
+    nameservers = lib.mkOption {
+      type = types.listOf types.str;
+      default = [ "1.1.1.1" "8.8.8.8" ];
+      example = [ "9.9.9.9" ];
+      description = ''
+        DNS servers for {file}`/etc/resolv.conf` when {option}`networking.useAndroidDns` is
+        off, and the servers used until the launcher has written the network's own.
+      '';
+    };
+
+    resolvConfFallback = lib.mkOption {
+      type = types.str;
+      readOnly = true;
+      internal = true;
+      description = "Text written to the Android DNS file when it is missing or empty.";
     };
 
     extraHosts = lib.mkOption {
@@ -96,9 +134,22 @@ in
       # /etc/hosts: Hostname-to-IP mappings.
       hosts.source = pkgs.concatText "hosts" cfg.hostFiles;
 
-      "resolv.conf".text = ''
-        nameserver 1.1.1.1
-        nameserver 8.8.8.8
+      "resolv.conf" =
+        if cfg.useAndroidDns
+        then { source = androidResolvConf; }
+        else { text = staticResolvConf; };
+    };
+
+    networking.resolvConfFallback = staticResolvConf;
+
+    # A config switched on a launcher too old to write the file still resolves names.
+    build.activation = mkIf cfg.useAndroidDns {
+      seedAndroidResolvConf = ''
+        if ! test -s ${androidResolvConf}; then
+          $DRY_RUN_CMD mkdir $VERBOSE_ARG --parents ${dirOf androidResolvConf}
+          $DRY_RUN_CMD cp $VERBOSE_ARG ${pkgs.writeText "resolv.conf-fallback" staticResolvConf} ${androidResolvConf}
+          $DRY_RUN_CMD chmod $VERBOSE_ARG u+w ${androidResolvConf}
+        fi
       '';
     };
 
