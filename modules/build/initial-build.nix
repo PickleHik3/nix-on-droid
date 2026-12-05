@@ -5,7 +5,7 @@
 with lib;
 
 let
-  defaultNixpkgsBranch = "nixos-26.05";
+  defaultNixpkgsBranch = "nixos-26.11";
   defaultNixOnDroidBranch = "release-24.05";
 
   defaultNixpkgsChannel = "https://nixos.org/channels/${defaultNixpkgsBranch}";

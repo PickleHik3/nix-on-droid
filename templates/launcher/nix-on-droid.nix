@@ -31,5 +31,5 @@
   '';
 
   # Read the changelog before changing this value.
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

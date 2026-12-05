@@ -26,6 +26,7 @@ with lib;
         "25.05"
         "25.11"
         "26.05"
+        "26.11"
       ];
       description = ''
         It is occasionally necessary for Nix-on-Droid to change

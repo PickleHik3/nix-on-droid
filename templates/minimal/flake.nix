@@ -2,7 +2,7 @@
   description = "Basic example of Nix-on-Droid system config.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nix-on-droid = {
       url = "github:PickleHik3/nix-on-droid/launcher-nix";

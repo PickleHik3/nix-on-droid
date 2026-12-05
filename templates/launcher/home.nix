@@ -222,5 +222,5 @@ in
   ];
 
   # Read the changelog before changing this value.
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }
