@@ -87,8 +87,8 @@ in
       prootStatic =
         let
           crossCompiledPaths = {
-            aarch64-linux = "/nix/store/kcdicv61ksa7x7fxyzwx4258px7wapg5-proot-termux-static-aarch64-unknown-linux-android-5.1.107.91-launcher";
-            x86_64-linux = "/nix/store/lnn2dwq67aqhixl4wnx9ph3gqniyf5xb-proot-termux-static-x86_64-unknown-linux-android-5.1.107.91-launcher";
+            aarch64-linux = "/nix/store/pz1npw5g0lxcvlrsis6fxi98n1iblph4-proot-termux-static-aarch64-unknown-linux-android-5.1.107.104-launcher";
+            x86_64-linux = "/nix/store/xkhsv6jci27mg15pg18brcy9sgkzs0al-proot-termux-static-x86_64-unknown-linux-android-5.1.107.104-launcher";
           };
         in
         "${crossCompiledPaths.${targetSystem}}";

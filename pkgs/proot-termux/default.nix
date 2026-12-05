@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "proot-termux";
-  version = "5.1.107.91-launcher";
+  version = "5.1.107.104-launcher";
 
   src = fetchFromGitHub {
     repo = "proot";
     owner = "termux";
-    rev = "61681c6481197e3c0cec6726075053adb740f235";
-    sha256 = "sha256-n2yi97eubNrAPkW9U1N4lioYa3XHwRsODFrFfuG97EA=";
+    rev = "c0b2d098469a64a88c0a7e240b1a1dc252988cdb";
+    sha256 = "sha256-lJFKbh5yTBZuXEkvb/dwWI1YtWnvUjNmvE4QEZ2DLfE=";
   };
 
   # ashmem.h is rather small, our needs are even smaller, so just define these:
@@ -40,8 +40,8 @@ stdenv.mkDerivation {
     # Stamp the real termux release plus a marker for the launcher patches.
     substituteInPlace src/cli/proot.h --replace \
       '#define VERSION "5.1.0"' \
-      '#define VERSION "5.1.107.91-launcher"'
-    grep -F '#define VERSION "5.1.107.91-launcher"' src/cli/proot.h
+      '#define VERSION "5.1.107.104-launcher"'
+    grep -F '#define VERSION "5.1.107.104-launcher"' src/cli/proot.h
   '';
   buildInputs = [ talloc ];
   patches = [
