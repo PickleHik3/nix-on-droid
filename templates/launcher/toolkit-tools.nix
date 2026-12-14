@@ -74,7 +74,7 @@ in
       echo "setup-toolkits: $file does not exist." >&2
       echo "This config predates the toolkits split, or lives somewhere else — set" >&2
       echo "NIX_ON_DROID_FLAKE_DIR, or copy toolkits.nix from the launcher template:" >&2
-      echo "  nix flake init -t github:PickleHik3/nix-on-droid/launcher-nix#launcher" >&2
+      echo "  nix flake init -t github:PickleHik3/nix-on-droid/android-dns#launcher" >&2
       exit 1
     fi
     if [ ! -w "$file" ]; then

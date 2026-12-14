@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nix-on-droid = {
-      url = "github:PickleHik3/nix-on-droid/launcher-nix";
+      url = "github:PickleHik3/nix-on-droid/android-dns";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

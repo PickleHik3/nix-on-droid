@@ -25,7 +25,7 @@ pkgs.writeShellScriptBin "setup-launcher" ''
   # the whole point of this script and have to come from the user's environment.
   export PATH="${pkgs.lib.makeBinPath [ pkgs.coreutils ]}:$PATH"
 
-  template="github:PickleHik3/nix-on-droid/launcher-nix#launcher"
+  template="github:PickleHik3/nix-on-droid/android-dns#launcher"
   config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
   flake_dir="''${NIX_ON_DROID_FLAKE_DIR:-$config_home/nix-on-droid}"
   do_switch=1

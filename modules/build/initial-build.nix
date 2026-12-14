@@ -9,10 +9,10 @@ let
   defaultNixOnDroidBranch = "release-24.05";
 
   defaultNixpkgsChannel = "https://nixos.org/channels/${defaultNixpkgsBranch}";
-  defaultNixOnDroidChannel = "https://github.com/PickleHik3/nix-on-droid/archive/launcher-nix.tar.gz";
+  defaultNixOnDroidChannel = "https://github.com/PickleHik3/nix-on-droid/archive/android-dns.tar.gz";
 
   defaultNixpkgsFlake = "github:NixOS/nixpkgs/${defaultNixpkgsBranch}";
-  defaultNixOnDroidFlake = "github:PickleHik3/nix-on-droid/launcher-nix";
+  defaultNixOnDroidFlake = "github:PickleHik3/nix-on-droid/android-dns";
 in
 
 {

@@ -10,7 +10,7 @@
     };
 
     nix-on-droid = {
-      url = "github:PickleHik3/nix-on-droid/launcher-nix";
+      url = "github:PickleHik3/nix-on-droid/android-dns";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
